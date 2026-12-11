@@ -1,0 +1,27 @@
+services:
+  dashboard:
+    build: .
+    command: streamlit run dashboards/app.py --server.address=0.0.0.0
+    ports:
+      - "8501:8501"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      DUCKDB_PATH: /app/data/immobilier.duckdb
+      DBT_DATABASE_PATH: /app/data/immobilier.duckdb
+      PROCESSED_TRANSACTIONS_PATH: /app/data/processed/transactions.parquet
+      COMMUNES_GEOJSON_PATH: /app/data/reference/communes.geojson
+    volumes:
+      - ./data:/app/data
+
+  dagster:
+    build: .
+    command: dagster dev -m immobilier.definitions -h 0.0.0.0 -p 3000
+    ports:
+      - "3000:3000"
+    environment:
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data

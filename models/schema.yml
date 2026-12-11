@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: Transactions résidentielles nettoyées depuis les fichiers DVF géolocalisés.
+    columns:
+      - name: sale_id
+        tests:
+          - not_null
+          - unique
+      - name: code_commune
+        tests:
+          - not_null
+      - name: prix_m2
+        tests:
+          - not_null
+  - name: fct_prix_commune_mois
+    description: Médiane mensuelle au m² par commune et type de logement, après filtrage IQR.
+    columns:
+      - name: code_commune
+        tests:
+          - not_null
+      - name: mois
+        tests:
+          - not_null
+      - name: prix_m2_median
+        tests:
+          - not_null
